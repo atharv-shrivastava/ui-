@@ -382,7 +382,7 @@ function Autofill() {
   const [busy, setBusy] = useState(false);
   const [selected, setSelected] = useState([true, true, true, true, false]);
   const fields = [
-    { label: 'Applicant full name', value: 'Atharv Shrivastava', source: 'General profile', confidence: 99, method: 'Exact match' },
+    { label: 'Applicant full name', value: 'Aarav Mehta', source: 'General profile', confidence: 99, method: 'Exact match' },
     { label: 'First name', value: 'Atharv', source: 'Split from full name', confidence: 98, method: 'Name normalisation' },
     { label: 'Last name', value: 'Shrivastava', source: 'Split from full name', confidence: 98, method: 'Name normalisation' },
     { label: 'Date of birth', value: '18 Aug 2006', source: 'Aadhaar card', confidence: 96, method: 'Document source' },
@@ -554,8 +554,8 @@ function App() {
   const [docs, setDocs] = useState(INITIAL_DOCS);
   const [apps, setApps] = useState(INITIAL_APPS);
   const [profile, setProfile] = useState({
-    fullName: 'Atharv Shrivastava', firstName: 'Atharv', lastName: 'Shrivastava',
-    dob: '18 Aug 2006', email: 'atharv@example.com', phone: '+91 98XXX 21XXX',
+    fullName: 'Aarav Mehta', firstName: 'Aarav', lastName: 'Mehta',
+    dob: '18 Aug 2006', email: 'aarav@example.com', phone: '+91 98XXX 21XXX',
     address: 'Bhopal, Madhya Pradesh', pin: '4620XX'
   });
   const title = active === 'Overview' ? 'Overview' : active;
@@ -583,7 +583,7 @@ function App() {
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-help"><span><CircleHelp size={16} /></span><div><b>Need a hand?</b><small>Explore the quick guide</small></div><ArrowUpRight size={14} /></div>
-          <div className="sidebar-user"><div className="user-avatar">AS</div><div><b>Atharv S.</b><small>Personal account</small></div><MoreHorizontal size={18} /></div>
+          <div className="sidebar-user"><div className="user-avatar">AS</div><div><b>Aarav M.</b><small>Personal account</small></div><MoreHorizontal size={18} /></div>
         </div>
       </aside>
 
