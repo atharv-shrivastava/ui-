@@ -271,7 +271,7 @@ function TiltCard({ children, className = '', onClick }) {
 }
 
 function Brand() {
-  return <div className="brand"><span className="brand-symbol"><Command size={17} strokeWidth={2.3} /></span><span>formsaathi<span className="brand-dot">.</span></span></div>;
+  return <div className="brand"><span className="brand-symbol"><Command size={17} strokeWidth={2.3} /></span><span>saral form<span className="brand-dot">.</span></span></div>;
 }
 
 function Status({ children, tone = 'success' }) {
@@ -310,7 +310,7 @@ function Overview({ docs, apps, setPage, setModal }) {
 
       <div className="hero-dashboard">
         <div className="hero-dash-copy">
-          <span className="ai-chip"><Sparkles size={13} /> FORMSAATHI INTELLIGENCE</span>
+          <span className="ai-chip"><Sparkles size={13} /> SARAL FORM INTELLIGENCE</span>
           <h2>Less retyping.<br /><em>More moving forward.</em></h2>
           <p>Let your personal profile and documents do the repetitive work. AI helps understand form fields, while you stay in control of every value.</p>
           <button className="btn-primary" onClick={() => setPage('Smart autofill')}>Start smart autofill <ArrowUpRight size={16} /></button>
@@ -355,7 +355,7 @@ function Overview({ docs, apps, setPage, setModal }) {
       </div>
 
       <div className="bottom-banner">
-        <div className="banner-icon"><ScanLine size={22} /></div><div><b>Have a paper form?</b><p>Scan it, let FormSaathi understand the fields, then review the filled result.</p></div>
+        <div className="banner-icon"><ScanLine size={22} /></div><div><b>Have a paper form?</b><p>Scan it, let Saral Form understand the fields, then review the filled result.</p></div>
         <button className="btn-secondary" onClick={() => setPage('Scan a form')}>Scan a form <ArrowRight size={15} /></button>
       </div>
     </>
@@ -426,7 +426,7 @@ function Profile({ profile, setProfile, docs }) {
             <div className="source-record"><span className="doc-icon cyan"><CreditCard size={17} /></span><div><b>PAN card</b><small>PAN ·  XXXXX1234X</small></div><Status>Source linked</Status></div>
             <div className="source-record"><span className="doc-icon amber"><FileBadge size={17} /></span><div><b>Class XII marksheet</b><small>Board · MPBSE · 2025</small></div><Status>Source linked</Status></div>
           </div>
-          <div className="source-note"><Shield size={15} /> FormSaathi keeps extracted document facts tied to their source so conflicting values can be reviewed.</div>
+          <div className="source-note"><Shield size={15} /> Saral Form keeps extracted document facts tied to their source so conflicting values can be reviewed.</div>
         </section>
       </div>
     </>
@@ -500,7 +500,7 @@ function ScanForm() {
   };
   return (
     <>
-      <SectionTitle eyebrow="PAPER TO DIGITAL" title="Scan a form" subtitle="Add a photo or PDF of a physical form and preview the fields FormSaathi detects." action={<span className="prototype-chip"><span /> LOCAL DEMO</span>} />
+      <SectionTitle eyebrow="PAPER TO DIGITAL" title="Scan a form" subtitle="Add a photo or PDF of a physical form and preview the fields Saral Form detects." action={<span className="prototype-chip"><span /> LOCAL DEMO</span>} />
       <div className="scan-layout">
         <section className="glass-panel scan-upload-panel">
           <div className="panel-heading"><div><span className="eyebrow">STEP 01 / UPLOAD</span><h3>Bring your paper form</h3></div><span className="step-index">01</span></div>
@@ -552,7 +552,7 @@ function Privacy() {
   return (
     <>
       <SectionTitle eyebrow="YOU ARE IN THE DRIVER'S SEAT" title="Privacy & security" subtitle="See what is stored, understand what AI can access and keep control of your information." />
-      <div className="security-hero glass-panel"><div className="security-orb"><div><ShieldCheck size={32} /></div><i /><i /><i /></div><div><span className="eyebrow">PERSONAL DATA CONTROL</span><h2>Your information is <em>not a shortcut.</em></h2><p>FormSaathi should make paperwork easier without taking ownership away from you. Review access, control permissions and remove information when you need to.</p><Status>Security controls active</Status></div><div className="security-score"><b>Protected</b><span>Workspace status</span><div className="security-bars"><i /><i /><i /><i /><i /></div></div></div>
+      <div className="security-hero glass-panel"><div className="security-orb"><div><ShieldCheck size={32} /></div><i /><i /><i /></div><div><span className="eyebrow">PERSONAL DATA CONTROL</span><h2>Your information is <em>not a shortcut.</em></h2><p>Saral Form should make paperwork easier without taking ownership away from you. Review access, control permissions and remove information when you need to.</p><Status>Security controls active</Status></div><div className="security-score"><b>Protected</b><span>Workspace status</span><div className="security-bars"><i /><i /><i /><i /><i /></div></div></div>
       <div className="security-grid">
         <section className="glass-panel security-panel"><div className="panel-heading"><div><span className="eyebrow">ACCESS CONTROL</span><h3>Workspace permissions</h3></div><LockKeyhole size={18} className="muted-icon" /></div>
           {[['face','Require confirmation before using saved values','You approve mapped form values before they are applied.'],['session','Show active session alerts','Keep an eye on where your workspace is open.'],['suggestions','Allow AI-assisted suggestions','Use profile and document context to suggest matching values.']].map(([key,title,desc]) => <div className="permission-row" key={key}><div><b>{title}</b><small>{desc}</small></div><button className={'toggle ' + (toggles[key] ? 'on' : '')} onClick={() => change(key)} aria-label={'Toggle ' + title}><i /></button></div>)}
@@ -571,7 +571,7 @@ function Privacy() {
 function SettingsPage() {
   return (
     <>
-      <SectionTitle eyebrow="MAKE THE SPACE YOURS" title="Settings" subtitle="Set how FormSaathi looks, communicates and assists you." />
+      <SectionTitle eyebrow="MAKE THE SPACE YOURS" title="Settings" subtitle="Set how Saral Form looks, communicates and assists you." />
       <div className="settings-grid">
         <section className="glass-panel security-panel"><span className="settings-icon purple"><Globe2 size={19} /></span><h3>Language & region</h3><p>Choose the language used in your workspace and generated reports.</p><label className="select-label">PREFERRED LANGUAGE</label><div className="select-wrap"><select defaultValue="English"><option>English</option><option>हिन्दी</option><option>मराठी</option></select><ChevronDown size={16} /></div></section>
         <section className="glass-panel security-panel"><span className="settings-icon aqua"><Bell size={19} /></span><h3>Notifications</h3><p>Choose what updates deserve your attention.</p><div className="setting-choice"><span>Application status updates</span><Status>On</Status></div><div className="setting-choice"><span>Document review reminders</span><Status>On</Status></div><div className="setting-choice"><span>Product announcements</span><Status tone="neutral">Off</Status></div></section>
@@ -664,7 +664,7 @@ function App() {
           {active === 'Applications' && <Applications apps={apps} setApps={setApps} />}
           {active === 'Privacy & security' && <Privacy />}
           {active === 'Settings' && <SettingsPage />}
-          <footer className="app-footer"><span>FORMSAATHI <i>·</i> YOUR PAPERWORK, IN ORBIT.</span><span>Prototype workspace <b>v0.2</b></span><span><ShieldCheck size={12} /> Human review stays in control</span></footer>
+          <footer className="app-footer"><span>SARAL FORM <i>·</i> YOUR PAPERWORK, IN ORBIT.</span><span>Prototype workspace <b>v0.2</b></span><span><ShieldCheck size={12} /> Human review stays in control</span></footer>
         </main>
       </div>
       <Modal type={modal} onClose={() => setModal(null)} onAdd={addDocument} />
