@@ -1,10 +1,10 @@
-# FormSaathi 3D workspace prototype
+# Saral Form 3D workspace prototype
 
-A standalone UI prototype for the FormSaathi application. This repository is the design and interaction sandbox; it is intentionally separate from the production FormSaathi application.
+A standalone UI prototype for the Saral Form application. This repository is the design and interaction sandbox; it is intentionally separate from the production Saral Form application.
 
 ## Experience
 
-- Dark glassmorphism visual system with violet, aqua and neon accents.
+- Minimal light glassmorphism visual system with warm ivory, sage and soft lavender accents.
 - Persistent Three.js ambient scene, floating 3D forms, orbiting geometry and pointer parallax.
 - 3D tilt interactions on dashboard metrics, vault cards and application cards.
 - Responsive application shell with Overview, Document Vault, My Profile, Smart Autofill, Scan a Form, Applications, Privacy & Security and Settings.
@@ -26,4 +26,4 @@ npm run dev
 npm run build
 \`\`\`
 
-Do not merge this UI into the production FormSaathi repository until the prototype has been reviewed and approved.
+Do not merge this UI into the production Saral Form repository until the prototype has been reviewed and approved.
