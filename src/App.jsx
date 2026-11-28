@@ -263,7 +263,7 @@ function TiltCard({ children, className = '', onClick }) {
       onPointerMove={handleMove}
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
       onClick={onClick}
-      style={{ transform: 'perspective(1100px) rotateX(' + tilt.x + 'deg) rotateY(' + tilt.y + 'deg)' }}
+      style={{ transform: 'perspective(1100px) translateZ(8px) rotateX(' + tilt.x + 'deg) rotateY(' + tilt.y + 'deg)' }}
     >
       {children}
     </div>
