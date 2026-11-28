@@ -52,83 +52,110 @@ function ThreeBackdrop() {
     let disposed = false;
     try {
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(0, 0, 11);
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0, 10.5);
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(el.clientWidth, el.clientHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.35;
       el.appendChild(renderer.domElement);
 
-      scene.add(new THREE.AmbientLight(0x91a3d7, 1.65));
-      const key = new THREE.PointLight(0x6f82ff, 75, 30);
-      key.position.set(5, 3, 5);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xdce5df, 2.15));
+      const key = new THREE.DirectionalLight(0xfff8e9, 3.2);
+      key.position.set(4, 7, 8);
       scene.add(key);
-      const aqua = new THREE.PointLight(0x26ddc3, 45, 26);
-      aqua.position.set(-5, -2, 4);
-      scene.add(aqua);
-      const violet = new THREE.PointLight(0x9e70ff, 48, 25);
-      violet.position.set(1, 5, -3);
-      scene.add(violet);
+      const mintLight = new THREE.PointLight(0xa5d8c8, 28, 26);
+      mintLight.position.set(-5, -2, 3);
+      scene.add(mintLight);
+      const warmLight = new THREE.PointLight(0xf0dfc0, 19, 24);
+      warmLight.position.set(2, 5, -3);
+      scene.add(warmLight);
 
       const world = new THREE.Group();
       scene.add(world);
-      const orbMat = new THREE.MeshPhysicalMaterial({
-        color: 0x5141a4, metalness: 0.52, roughness: 0.16, transparent: true,
-        opacity: 0.42, transmission: 0.24, thickness: 1.1, clearcoat: 1
-      });
-      const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(2.5, 4), orbMat);
-      orb.position.set(3.4, 0.15, -2.8);
-      world.add(orb);
-      const wire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(2.64, 2),
-        new THREE.MeshBasicMaterial({ color: 0x9c8aff, wireframe: true, transparent: true, opacity: 0.16 })
+      const documentGroup = new THREE.Group();
+      documentGroup.position.set(3.45, 0.15, -2.5);
+      documentGroup.rotation.set(-0.12, -0.27, -0.12);
+      world.add(documentGroup);
+
+      const paperMaterials = [
+        new THREE.MeshPhysicalMaterial({ color: 0xf4f1e9, roughness: 0.34, metalness: 0.03, clearcoat: 0.5 }),
+        new THREE.MeshPhysicalMaterial({ color: 0xe8eee7, roughness: 0.38, metalness: 0.02, clearcoat: 0.35 }),
+        new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.29, metalness: 0.02, clearcoat: 0.6 })
+      ];
+      for (let i = 0; i < 3; i++) {
+        const sheet = new THREE.Mesh(new THREE.BoxGeometry(2.25, 2.95, 0.075), paperMaterials[i]);
+        sheet.position.set((i - 1) * 0.13, (1 - i) * 0.1, -i * 0.12);
+        sheet.rotation.z = (i - 1) * -0.035;
+        documentGroup.add(sheet);
+      }
+
+      const topSheet = new THREE.Group();
+      topSheet.position.set(0.02, 0.02, 0.13);
+      documentGroup.add(topSheet);
+      const lineMat = new THREE.MeshStandardMaterial({ color: 0xa8b8ae, roughness: 0.8 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0x75998a, roughness: 0.52 });
+      for (let i = 0; i < 6; i++) {
+        const width = i === 0 ? 1.1 : (i === 5 ? 1.35 : 1.65);
+        const line = new THREE.Mesh(new THREE.BoxGeometry(width, 0.035, 0.018), i === 0 ? accentMat : lineMat);
+        line.position.set(-0.08, 0.86 - i * 0.27, 0.05);
+        topSheet.add(line);
+      }
+      const seal = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.31, 0.31, 0.1, 48),
+        new THREE.MeshPhysicalMaterial({ color: 0xc9ad7d, roughness: 0.28, metalness: 0.28, clearcoat: 0.9 })
       );
-      wire.position.copy(orb.position);
-      world.add(wire);
+      seal.rotation.x = Math.PI / 2;
+      seal.position.set(0.65, -0.98, 0.1);
+      topSheet.add(seal);
+      const sealCore = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.22, 0.105, 48),
+        new THREE.MeshStandardMaterial({ color: 0x789b8d, roughness: 0.4 })
+      );
+      sealCore.rotation.x = Math.PI / 2;
+      sealCore.position.set(0.65, -0.98, 0.16);
+      topSheet.add(sealCore);
+
+      const orbMat = new THREE.MeshPhysicalMaterial({
+        color: 0xb4d5ca, metalness: 0.12, roughness: 0.22, transparent: true,
+        opacity: 0.5, transmission: 0.38, thickness: 1.2, clearcoat: 1
+      });
+      const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.28, 3), orbMat);
+      orb.position.set(-4.5, -1.9, -3.8);
+      world.add(orb);
+      const orbWire = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.38, 2),
+        new THREE.MeshBasicMaterial({ color: 0x90b9aa, wireframe: true, transparent: true, opacity: 0.24 })
+      );
+      orbWire.position.copy(orb.position);
+      world.add(orbWire);
 
       const ringGroup = new THREE.Group();
-      ringGroup.position.set(-4.25, -1.9, -3.2);
+      ringGroup.position.set(3.45, 0.15, -2.6);
       world.add(ringGroup);
-      [2.15, 2.58, 3.02].forEach((radius, i) => {
+      [2.15, 2.55, 2.95].forEach((radius, i) => {
         const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(radius, 0.009 + i * 0.002, 8, 160),
-          new THREE.MeshBasicMaterial({ color: i === 1 ? 0x36d8cb : 0x8877d9, transparent: true, opacity: 0.27 - i * 0.035 })
+          new THREE.TorusGeometry(radius, 0.012, 8, 160),
+          new THREE.MeshBasicMaterial({ color: i === 1 ? 0x9abdaf : 0xc7b38e, transparent: true, opacity: 0.34 - i * 0.05 })
         );
-        ring.rotation.set(0.5 + i * 0.18, 0.3, i * 0.55);
+        ring.rotation.set(0.56 + i * 0.16, 0.22, i * 0.58);
         ringGroup.add(ring);
       });
 
-      const cardGroup = new THREE.Group();
-      cardGroup.position.set(-3.1, 2.9, -1.9);
-      cardGroup.rotation.set(-0.3, 0.48, -0.18);
-      world.add(cardGroup);
-      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x9aa9ff, roughness: 0.22, metalness: 0.24, transparent: true, opacity: 0.16, transmission: 0.2, clearcoat: 1 });
-      const panel = new THREE.Mesh(new THREE.BoxGeometry(2.25, 1.45, 0.09), glassMat);
-      cardGroup.add(panel);
-      for (let i = 0; i < 4; i++) {
-        const line = new THREE.Mesh(
-          new THREE.BoxGeometry(i === 0 ? 0.85 : 1.54, 0.035, 0.018),
-          new THREE.MeshBasicMaterial({ color: i === 0 ? 0x5ae0d3 : 0xc6c8ff, transparent: true, opacity: 0.5 })
-        );
-        line.position.set(-0.14, 0.38 - i * 0.25, 0.065);
-        cardGroup.add(line);
-      }
-
-      const particleCount = 520;
-      const positions = new Float32Array(particleCount * 3);
-      for (let i = 0; i < particleCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 26;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 17;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 12 - 2;
+      const count = 170;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 22;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
       }
       const particleGeo = new THREE.BufferGeometry();
       particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const particles = new THREE.Points(
         particleGeo,
-        new THREE.PointsMaterial({ color: 0x9da9ff, size: 0.025, transparent: true, opacity: 0.6, sizeAttenuation: true })
+        new THREE.PointsMaterial({ color: 0x9ebbb0, size: 0.018, transparent: true, opacity: 0.38, sizeAttenuation: true })
       );
       scene.add(particles);
 
@@ -136,11 +163,33 @@ function ThreeBackdrop() {
       let targetY = 0;
       let smoothX = 0;
       let smoothY = 0;
+      let drag = false;
+      let lastX = 0;
+      let lastY = 0;
+      let dragX = 0;
+      let dragY = 0;
       const onMove = (event) => {
-        targetX = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 0.55;
-        targetY = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * -0.4;
+        targetX = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 0.42;
+        targetY = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * -0.32;
+        if (drag) {
+          dragY += (event.clientX - lastX) * 0.004;
+          dragX += (event.clientY - lastY) * 0.003;
+          lastX = event.clientX;
+          lastY = event.clientY;
+        }
       };
+      const onDown = (event) => {
+        if (event.target?.closest?.('button,a,input,textarea,select,label')) return;
+        drag = true;
+        lastX = event.clientX;
+        lastY = event.clientY;
+      };
+      const onUp = () => { drag = false; };
       window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('pointerdown', onDown, { passive: true });
+      window.addEventListener('pointerup', onUp, { passive: true });
+      window.addEventListener('pointercancel', onUp, { passive: true });
+
       const resize = () => {
         if (!el.clientWidth || !el.clientHeight) return;
         camera.aspect = el.clientWidth / el.clientHeight;
@@ -154,19 +203,24 @@ function ThreeBackdrop() {
         if (disposed) return;
         frame = requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
-        smoothX += (targetX - smoothX) * 0.018;
-        smoothY += (targetY - smoothY) * 0.018;
+        smoothX += (targetX - smoothX) * 0.025;
+        smoothY += (targetY - smoothY) * 0.025;
         camera.position.x = smoothX;
         camera.position.y = smoothY;
         camera.lookAt(0, 0, 0);
-        orb.rotation.y = t * 0.085;
-        orb.rotation.x = Math.sin(t * 0.18) * 0.12;
-        wire.rotation.y = -t * 0.06;
-        wire.rotation.x = t * 0.035;
-        ringGroup.rotation.z = t * 0.035;
-        cardGroup.position.y = 2.9 + Math.sin(t * 0.5) * 0.12;
-        cardGroup.rotation.y = 0.48 + Math.sin(t * 0.23) * 0.1;
-        particles.rotation.y = t * 0.008;
+        if (!drag) {
+          documentGroup.rotation.y += (0.48 + dragY - documentGroup.rotation.y) * 0.012;
+          documentGroup.rotation.x += (-0.12 + dragX - documentGroup.rotation.x) * 0.012;
+        } else {
+          documentGroup.rotation.y = 0.48 + dragY;
+          documentGroup.rotation.x = -0.12 + dragX;
+        }
+        documentGroup.position.y = 0.15 + Math.sin(t * 0.58) * 0.09;
+        orb.rotation.y = t * 0.055;
+        orb.rotation.x = Math.sin(t * 0.2) * 0.08;
+        orbWire.rotation.y = -t * 0.04;
+        ringGroup.rotation.z = t * 0.018;
+        particles.rotation.y = t * 0.004;
         renderer.render(scene, camera);
       };
       animate();
@@ -174,6 +228,9 @@ function ThreeBackdrop() {
         disposed = true;
         cancelAnimationFrame(frame);
         window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerdown', onDown);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
         observer?.disconnect();
         particleGeo.dispose();
         renderer?.dispose();
